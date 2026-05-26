@@ -1,0 +1,29 @@
+{
+    "_comment": "使用前请修改此文件并另存为 config.json",
+
+    "push_method": "pushplus",
+
+    "clawbot": {
+        "bot_id": "你的bot_id@im.bot",
+        "token": "你的api_token",
+        "base_url": "http://localhost:26322"
+    },
+
+    "pushplus": {
+        "token": "你的pushplus_token"
+    },
+
+    "dingtalk": {
+        "webhook_url": "https://oapi.dingtalk.com/robot/send?access_token=你的token"
+    },
+
+    "portfolio_stocks": [
+        "1.600519",
+        "0.300750",
+        "1.688981"
+    ],
+
+    "output_dir": "./reports",
+
+    "_features": "v3.1 新增：MACD/RSI/KDJ/BOLL/WR五大技术指标 + 东方财富资金流向分析"
+}

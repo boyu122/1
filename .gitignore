@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Config (contains personal tokens)
+config/config.json
+
+# Reports
+reports/
+*.md.tmp
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python env
+venv/
+.venv/
+
+# Node
+node_modules/
+
+# Trade calendar (auto-generated)
+assets/trade_calendar_cache.json
+
+# Temporary files
+~$*
+*.tmp
