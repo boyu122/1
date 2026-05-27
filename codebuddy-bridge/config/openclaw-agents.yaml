@@ -1,0 +1,60 @@
+# ============================================================
+# OpenClaw Agent 配置示例
+# 将 "编程Agent" 替换为 CodeBuddy Bridge Skill
+# ============================================================
+#
+# 用法:
+#   1. 在 OpenClaw 的 agents.yaml 中参考此配置
+#   2. 将 codebuddy-bridge/openclaw-skill/ 放入 OpenClaw 的 skills 目录
+#   3. 重启 OpenClaw 即可生效
+
+# --- 你的其他 5 个 Agent 配置保持不变 ---
+
+# 以原来的"编程 Agent"替换为 CodeBuddy Bridge 为例:
+agents:
+  # Agent 1: 需求分析师
+  - id: analyst
+    name: 需求分析师
+    description: 分析用户需求，拆解为可执行的任务
+    model: claude-sonnet-4-20250514
+    skills:
+      - requirement-analysis
+
+  # Agent 2: 项目协调者
+  - id: coordinator
+    name: 项目协调者
+    description: 协调各 Agent 工作，管理任务流转
+    model: claude-sonnet-4-20250514
+
+  # Agent 3: 编程执行者 → 替换为 CodeBuddy Bridge
+  - id: coder
+    name: 编程执行者 (CodeBuddy)
+    description: >
+      所有编程任务委托给桌面 CodeBuddy WorkBuddy 执行。
+      支持: 代码生成、调试、审查、重构、测试编写。
+      当收到编程任务时，自动调用 codebuddy-bridge Skill。
+    model: claude-sonnet-4-20250514
+    skills:
+      - codebuddy-bridge          # ← 新增的 Bridge Skill
+    system_prompt: |
+      你是编程任务的协调者。你的工作不是自己写代码，
+      而是将编程任务通过 codebuddy-bridge Skill 委托给
+      桌面端的 CodeBuddy WorkBuddy 执行。
+
+      当其他 Agent 给你分配编程任务时:
+      1. 理解任务需求
+      2. 调用: python scripts/call_codebuddy.py --task "任务描述" --cwd "项目路径"
+      3. 等待 CodeBuddy 返回结果
+      4. 将结果返回给协调者 Agent
+
+  # Agent 4-6: 你的其他 Agent
+  # ...
+
+# --- A2A (Agent-to-Agent) 通信配置 ---
+a2a:
+  enabled: true
+  # 编程 Agent 的输出将自动流转给协调者
+  rules:
+    - from: coder
+      to: coordinator
+      condition: "task_completed"

@@ -1,0 +1,10 @@
+{
+  "task_id": "oc-20260527-001",
+  "status": "pending",
+  "task": "审查 c:\\Users\\mjb20220720b\\CodeBuddy\\Claw\\ktm_helper.py 中的错误处理逻辑，并给出改进建议",
+  "cwd": "c:\\Users\\mjb20220720b\\CodeBuddy\\Claw",
+  "created_at": "2026-05-27T12:00:00",
+  "created_by": "openclaw-agent-coding",
+  "timeout": 300,
+  "tags": ["code-review", "python"]
+}
